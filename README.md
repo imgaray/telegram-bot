@@ -88,23 +88,42 @@ These are gitignored and provided at runtime:
   ```
 - **`agents/`** — OpenCode agent markdown files (mounted into the container)
 
-## Deployment
+## Running with Docker Compose
 
-### Docker Compose (local or on a server)
+Docker Compose mounts several runtime files as volumes. Before building, create any optional files that you don't need yet so the mount doesn't fail:
 
 ```bash
-docker compose up -d --build
+# Required: .env and agents
+cp .env.example .env
+# Edit .env with your tokens and config
+
+mkdir -p agents
+# Place your agent markdown files in agents/, e.g.:
+#   agents/chaboncito.md
+#   agents/chaboncito-triage.md
+
+# Optional: create empty placeholders if you don't need these yet
+touch members.jsonl
+touch triggers.jsonl
+mkdir -p memes
 ```
 
-The `docker-compose.yml` mounts runtime files as read-only volumes:
-- `.env` — environment config
-- `members.jsonl` — group members
-- `triggers.jsonl` — image triggers
-- `memes/` — trigger images
-- `opencode.json` — OpenCode project config
-- `agents/` — OpenCode agent definitions
+Build and run:
 
-### Digital Ocean droplet
+```bash
+docker compose up --build
+
+# Or detached
+docker compose up -d --build
+
+# View logs
+docker compose logs -f
+
+# Tear down
+docker compose down
+```
+
+## Deploying to Digital Ocean
 
 Create the infrastructure:
 
