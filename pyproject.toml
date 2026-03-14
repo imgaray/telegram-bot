@@ -1,0 +1,15 @@
+[project]
+name = "telegram-bot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "python-telegram-bot>=21.0",
+    "pydantic-settings>=2.0",
+    "agent-client-protocol>=0.8.1",
+]
+
+[project.scripts]
+start = "bot:main"
+
+[tool.uv]
+dev-dependencies = []

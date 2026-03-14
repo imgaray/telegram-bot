@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "memory": {
+      "type": "local",
+      "command": ["npx", "-y", "@mem0/mcp-server"],
+      "environment": {
+        "MEM0_API_KEY": "${MEM0_API_KEY}",
+        "MEM0_DEFAULT_USER_ID": "${MEM0_DEFAULT_USER_ID}"
+      },
+      "enabled": true
+    }
+  },
+  "tools": {
+    "memory*": false
+  },
+  "agent": {
+    "chaboncito": {
+      "tools": {
+        "memory*": true
+      }
+    }
+  }
+}

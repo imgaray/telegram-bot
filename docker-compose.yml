@@ -1,0 +1,10 @@
+services:
+  bot:
+    build: .
+    restart: always
+    env_file: .env
+    volumes:
+      - ./members.jsonl:/app/members.jsonl:ro
+      - ./triggers.jsonl:/app/triggers.jsonl:ro
+      - ./memes:/app/memes:ro
+      - ./opencode.json:/app/opencode.json:ro
