@@ -20,8 +20,7 @@ RUN uv sync --frozen
 
 COPY . .
 
-# Agent configs
+# Agent configs directory (mounted at runtime)
 RUN mkdir -p /root/.config/opencode/agents
-COPY deploy/agents/ /root/.config/opencode/agents/
 
-CMD ["uv", "run", "python", "bot.py"]
+CMD ["uv", "run", "telegram-bot"]

@@ -24,8 +24,8 @@ from telegram.ext import (
     filters,
 )
 
-from config import settings
-from pool import SessionPool, TriageSession
+from telegram_bot.config import settings
+from telegram_bot.pool import SessionPool, TriageSession
 
 logging.basicConfig(
     level=logging.DEBUG if settings.debug_acp else logging.INFO,

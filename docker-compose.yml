@@ -8,3 +8,4 @@ services:
       - ./triggers.jsonl:/app/triggers.jsonl:ro
       - ./memes:/app/memes:ro
       - ./opencode.json:/app/opencode.json:ro
+      - ./agents:/root/.config/opencode/agents:ro

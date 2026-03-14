@@ -1,8 +1,19 @@
+# Runtime config (secrets / per-instance data)
 .env
-.venv/
-__pycache__/
-*.pyc
-nohup.out
 members.jsonl
 triggers.jsonl
 memes/
+agents/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+nohup.out

@@ -16,7 +16,7 @@ import time
 from collections import deque
 from dataclasses import dataclass, field
 
-from client import ACPClient
+from telegram_bot.client import ACPClient
 
 logger = logging.getLogger(__name__)
 
